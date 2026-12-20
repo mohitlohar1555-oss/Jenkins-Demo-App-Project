@@ -1,41 +1,55 @@
-package com.example.demoapp;
+package com.mohit.app;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@SpringBootApplication
-public class DemoAppApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(DemoAppApplication.class, args);
+import java.util.Map;
+
+@RestController
+public class HomeController {
+
+    @GetMapping(value = "/", produces = "text/html")
+    public String home() {
+        return """
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <title>Jenkins CI/CD DemoApp</title>
+                <style>
+                  *{box-sizing:border-box}
+                  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+                       background:#0a1628;font-family:Arial,Helvetica,sans-serif;padding:20px}
+                  .card{background:#0f2233;border:1px solid #1b3a52;border-radius:14px;
+                        padding:36px 40px;max-width:560px;width:100%;
+                        box-shadow:0 18px 40px rgba(0,0,0,.45)}
+                  .badge{display:inline-block;background:#0d3b2e;color:#2ee6a8;
+                         padding:6px 14px;border-radius:999px;font-size:13px;font-weight:bold}
+                  h1{color:#2dd4bf;margin:22px 0 14px;font-size:34px}
+                  p{color:#c7d5e8;line-height:1.6;font-size:16px}
+                  .pipeline{color:#7dd3fc;font-size:14px;margin-top:26px}
+                  .pipeline b{color:#c7d5e8}
+                </style>
+                </head>
+                <body>
+                  <main class="card">
+                    <span class="badge">Application is running</span>
+                    <h1>Jenkins CI/CD DemoApp</h1>
+                    <p>This Spring Boot application was built with Maven, packaged with Docker, and is ready to deploy on Kubernetes.</p>
+                    <p class="pipeline"><b>Pipeline:</b> GitHub &rarr; Jenkins &rarr; Maven &rarr; SonarQube &rarr; Docker Hub &rarr; Kubernetes</p>
+                  </main>
+                </body>
+                </html>
+                """;
     }
 
-    @RestController
-    static class HomeController {
-        @GetMapping("/")
-        public String home() {
-            return "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>" +
-                "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
-                "<title>Jenkins DemoApp</title><style>" +
-                "body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#eaf2ff;" +
-                "min-height:100vh;display:grid;place-items:center}" +
-                "main{max-width:720px;margin:24px;padding:36px;border:1px solid #263955;" +
-                "border-radius:20px;background:#111d31;box-shadow:0 20px 70px #0006}" +
-                "h1{color:#5eead4}.badge{display:inline-block;padding:8px 12px;border-radius:99px;" +
-                "background:#123d42;color:#99f6e4}p{line-height:1.7;color:#c7d5e8}" +
-                "code{color:#93c5fd}</style></head><body><main>" +
-                "<span class='badge'>Application is running</span>" +
-                "<h1>Jenkins CI/CD DemoApp</h1>" +
-                "<p>This Spring Boot application was built with Maven, packaged with Docker, " +
-                "and is ready to deploy on Kubernetes.</p>" +
-                "<p>Pipeline: <code>GitHub → Jenkins → Maven → SonarQube → Docker Hub → Kubernetes</code></p>" +
-                "</main></body></html>";
-        }
-
-        @GetMapping("/health")
-        public String health() {
-            return "OK";
-        }
+    @GetMapping("/health")
+    public Map<String, String> health() {
+        return Map.of(
+                "status", "UP",
+                "app", "my-k8s-app",
+                "owner", "Mohit Gadilohar"
+        );
     }
 }
